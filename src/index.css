@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+}
+
+::selection {
+  background: #52b788;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #faf7f2;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d6a4f;
+  border-radius: 999px;
+  border: 2px solid #faf7f2;
+}
+
+/* ---------- Organizational chart connectors ---------- */
+.org-vline {
+  width: 2px;
+  height: 22px;
+  background: #b7d1c4;
+}
+
+.org-hline {
+  height: 2px;
+  background: #b7d1c4;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 66%;
+}
+
+@media (min-width: 768px) {
+  .org-hline {
+    width: 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .org-hline {
+    display: none;
+  }
+}
+
+/* ---------- Layer gradients ---------- */
+.layer-bread-top {
+  background: linear-gradient(180deg, #f6c477 0%, #eda33e 55%, #d98a2b 100%);
+  box-shadow: inset 0 6px 10px rgba(255, 240, 200, 0.65), inset 0 -4px 6px rgba(140, 80, 10, 0.25);
+}
+
+.layer-bread-bottom {
+  background: linear-gradient(180deg, #eda33e 0%, #d98a2b 60%, #b06f1e 100%);
+  box-shadow: inset 0 4px 8px rgba(255, 240, 200, 0.4);
+}
+
+.layer-mayo {
+  background: linear-gradient(180deg, #fffdf4 0%, #f7edd2 100%);
+  box-shadow: inset 0 -2px 3px rgba(190, 160, 90, 0.35);
+}
+
+.layer-sauce {
+  background: linear-gradient(180deg, #ff7a4d 0%, #e2492f 60%, #c43320 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 200, 160, 0.55);
+}
+
+.layer-cucumber {
+  background: linear-gradient(180deg, #d9f2df 0%, #b7e4c7 100%);
+}
+
+.layer-lettuce {
+  background: linear-gradient(180deg, #95d5b2 0%, #52b788 70%, #40916c 100%);
+  box-shadow: inset 0 -3px 5px rgba(20, 80, 50, 0.3);
+}
+
+.layer-egg-white {
+  background: linear-gradient(180deg, #fffef8 0%, #f4ecd8 100%);
+  box-shadow: inset 0 -2px 4px rgba(180, 150, 90, 0.25);
+}
+
+.layer-beef {
+  background: linear-gradient(180deg, #8a5a3b 0%, #6f4226 55%, #57331c 100%);
+  box-shadow: inset 0 3px 5px rgba(255, 210, 170, 0.28);
+}
