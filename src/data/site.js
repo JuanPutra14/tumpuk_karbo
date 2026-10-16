@@ -117,7 +117,7 @@ export const TEAM = [
   },
   {
     name: "Fatih Kanz Al-Fajri",
-    role: "Manager Penjualan",
+    role: "Manager Purchase",
     desc: "Bertanggung jawab dalam melayani konsumen, menawarkan produk, menerima pesanan, mengatur proses pembayaran, serta memastikan penjualan berjalan dengan baik selama Entrepreneur Fair.",
     photo: "fatih.png",
   },
