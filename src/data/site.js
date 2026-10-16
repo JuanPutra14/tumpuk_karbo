@@ -118,7 +118,7 @@ export const TEAM = [
   {
     name: "Fatih Kanz Al-Fajri",
     role: "Manager Purchase",
-    desc: "Bertanggung jawab dalam melayani konsumen, menawarkan produk, menerima pesanan, mengatur proses pembayaran, serta memastikan penjualan berjalan dengan baik selama Entrepreneur Fair.",
+    desc: " Bertanggung jawab dalam mengelola pembelian bahan baku, memastikan ketersediaan bahan baku, serta mengatur proses pembelian agar kebutuhan produksi Tumpuk Karbo terpenuhi dengan baik. ",
     photo: "fatih.png",
   },
   {
