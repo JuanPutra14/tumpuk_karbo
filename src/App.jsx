@@ -1,11 +1,11 @@
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import Hero from './sections/Hero'
-import About from './sections/About'
-import Product from './sections/Product'
-import Team from './sections/Team'
-import Organization from './sections/Organization'
-import Contact from './sections/Contact'
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Product from "./sections/Product";
+import Team from "./sections/Team";
+import Organization from "./sections/Organization";
+import Contact from "./sections/Contact";
 
 export default function App() {
   return (
@@ -21,5 +21,5 @@ export default function App() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }

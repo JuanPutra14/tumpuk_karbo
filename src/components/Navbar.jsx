@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { FaBars, FaTimes, FaWhatsapp } from 'react-icons/fa'
-import { NAV_LINKS, WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from '../data/site'
-import BrandLogo from './BrandLogo'
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaBars, FaTimes, FaWhatsapp } from "react-icons/fa";
+import { NAV_LINKS, WHATSAPP_NUMBER, WHATSAPP_MESSAGE } from "../data/site";
+import BrandLogo from "./BrandLogo";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
   return (
     <motion.header
@@ -23,10 +23,10 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-cream/90 backdrop-blur-md shadow-card' : 'bg-transparent'
+        scrolled ? "bg-cream/90 backdrop-blur-md shadow-card" : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <nav className="relative z-50 mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
         <a href="#home" className="flex items-center gap-3">
           <BrandLogo className="h-10 w-10" />
           <span className="text-lg font-extrabold tracking-tight text-pine">
@@ -65,7 +65,11 @@ export default function Navbar() {
           className="rounded-lg p-2 text-pine lg:hidden"
           aria-label="Menu"
         >
-          {open ? <FaTimes className="text-2xl" /> : <FaBars className="text-2xl" />}
+          {open ? (
+            <FaTimes className="text-2xl" />
+          ) : (
+            <FaBars className="text-2xl" />
+          )}
         </button>
       </nav>
 
@@ -74,10 +78,10 @@ export default function Navbar() {
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="overflow-hidden bg-cream/95 backdrop-blur-md lg:hidden"
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="relative z-50 overflow-hidden bg-cream/95 backdrop-blur-md lg:hidden"
           >
             <ul className="space-y-1 px-5 pb-6 pt-2">
               {NAV_LINKS.map((link, i) => (
@@ -89,7 +93,21 @@ export default function Navbar() {
                 >
                   <a
                     href={link.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setOpen(false);
+
+                      const target = document.querySelector(link.href);
+
+                      if (target) {
+                        setTimeout(() => {
+                          target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }, 300);
+                      }
+                    }}
                     className="block rounded-lg px-3 py-3 font-semibold text-ink/80 transition hover:bg-leaf-soft hover:text-pine"
                   >
                     {link.label}
@@ -112,5 +130,5 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </motion.header>
-  )
+  );
 }
