@@ -136,7 +136,7 @@ export const ORGANIZATION = {
 
   children: [
     {
-      name: "Hito",
+      name: "Waskitho",
       title: "Manager Produksi",
       children: [],
     },
