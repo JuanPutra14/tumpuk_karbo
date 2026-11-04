@@ -147,7 +147,7 @@ export const ORGANIZATION = {
     },
     {
       name: "Fatih",
-      title: "Manager Penjualan",
+      title: "Manager Purchase",
       children: [],
     },
     {
